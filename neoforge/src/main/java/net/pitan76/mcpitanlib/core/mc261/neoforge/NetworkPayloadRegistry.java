@@ -37,7 +37,7 @@ public class NetworkPayloadRegistry {
             IPayloadHandler<BufPayload> clientHandler = clientHandlerMap.getOrDefault(id, NOOP);
             IPayloadHandler<BufPayload> serverHandler = serverHandlerMap.getOrDefault(id, NOOP);
 
-            registrar.playBidirectional(type, BufPayload.getCodec(type), clientHandler, serverHandler);
+            registrar.playBidirectional(type, BufPayload.getCodec(type), serverHandler, clientHandler);
         });
     }
 }
